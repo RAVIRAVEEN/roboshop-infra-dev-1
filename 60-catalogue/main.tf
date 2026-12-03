@@ -56,7 +56,7 @@ resource "aws_ec2_instance_state" "catalogue_stopped" {
 
 resource "aws_ami_from_instance" "catalogue" {
   name               = "${local.common_names_suffix}-catalogue-take-AMI"
-  source_instance_id = aws_instance.catalogue.ami
+  source_instance_id = aws_instance.catalogue.id
   depends_on = [ aws_ec2_instance_state.catalogue_stopped ]
 
   tags = merge(
