@@ -56,8 +56,16 @@ resource "aws_ec2_instance_state" "catalogue_stopped" {
 
 resource "aws_ami_from_instance" "catalogue" {
   name               = "${local.common_names_suffix}-catalogue-take-AMI"
-  source_instance_id = aws_instance.catalogue.ami
+  source_instance_id = aws_instance.catalogue.ami.id
   depends_on = [ aws_ec2_instance_state.catalogue_stopped ]
+
+  tags = merge(
+    local.common_tags,
+         {
+        Name = "${local.common_names_suffix}-catalogue-AMI"
+    }
+  
+  )
   }
 
 
@@ -89,6 +97,7 @@ resource "aws_launch_template" "catalogue" {
   instance_type = "t2.micro"
 
   vpc_security_group_ids = [local.catalogue_sg_id]
+  update_default_version = true
 
    #tags attached to instance 
   tag_specifications {
