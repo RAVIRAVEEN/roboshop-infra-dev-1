@@ -137,7 +137,7 @@ resource "aws_launch_template" "catalogue" {
  
 resource "aws_autoscaling_group" "catalogue" {
   name                      = "${local.common_names_suffix}-catalogue"
-  max_size                  = 5
+  max_size                  = 2
   min_size                  = 1
   health_check_grace_period = 100
   health_check_type         = "ELB"
